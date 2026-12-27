@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b68">
+<title>MI CONTROL</title>
+<style>
+:root{--navy:#556B2F;--blue:#6B7F3A;--bg:#F5F6EF;--ink:#252B1E;--muted:#68705C;--line:#DDE2D2;--green:#526B2D;--red:#A94438}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#3F5124,#718443);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px;letter-spacing:.5px}header p{margin:5px 0 0;color:#d7e5f4;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 0 5px;position:sticky;top:0;background:var(--bg);z-index:3}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--muted);border-radius:20px;padding:9px 13px;font-weight:650}
+nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+section{display:none}section.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #142b4408}
+h2{font-size:19px;margin:5px 0 12px}h3{font-size:15px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:8px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5deea;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:72px;resize:vertical}
+button.primary{background:var(--navy);color:white;border:0;border-radius:11px;padding:13px 16px;font-weight:700;width:100%;margin-top:12px}
+button.secondary,.small{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px;color:var(--ink)}
+.metric{background:#F2F4EA;border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:19px;display:block;margin-top:4px}
+.green{color:var(--green)}.red{color:var(--red)}.muted{color:var(--muted);font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.item-title{font-weight:700}.actions{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:11px;border-radius:20px;background:#E8EDDC;padding:4px 8px;color:var(--blue)}
+.empty{color:var(--muted);text-align:center;padding:20px 8px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(max-width:420px){.grid{gap:8px}.metric strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header><h1>MI CONTROL</h1><p>Tu dinero, tus obligaciones y tus objetivos en un solo lugar.</p></header>
+<main>
+<nav id="tabs">
+<button class="active" data-tab="diario">Diario</button><button data-tab="historial">Historial</button><button data-tab="obligaciones">Obligaciones</button><button data-tab="deudas">Deudas</button><button data-tab="ahorro">Ahorro</button><button data-tab="resumen">Resumen</button>
+</nav>
+
+<section id="diario" class="active">
+<div class="card">
+<h2>Registro de jornada</h2>
+<div class="grid">
+<div class="metric"><small>Apertura en efectivo</small><strong id="openCashView">₡0</strong><label>Monto inicial (₡)</label><input id="openCash" type="number" min="0" placeholder="Efectivo al iniciar"></div>
+<div class="metric"><small>Apertura en banco</small><strong id="openBankView">₡0</strong><label>Saldo inicial (₡)</label><input id="openBank" type="number" min="0" placeholder="Banco al iniciar"></div>
+</div>
+<div class="grid">
+<button class="secondary" id="saveOpenCash">Registrar apertura en efectivo</button>
+<button class="secondary" id="saveOpenBank">Registrar apertura en banco</button>
+</div>
+<div class="card" style="background:#F7F8F2;margin:14px 0">
+<h3>Calculadora manual</h3>
+<div class="grid"><div style="grid-column:1/-1"><input id="calcDisplay" inputmode="decimal" placeholder="0" readonly style="text-align:right;font-size:23px;font-weight:700"></div></div>
+<div class="grid" style="margin-top:8px">
+<button class="secondary calcKey">7</button><button class="secondary calcKey">8</button><button class="secondary calcKey">9</button><button class="secondary calcKey">÷</button>
+<button class="secondary calcKey">4</button><button class="secondary calcKey">5</button><button class="secondary calcKey">6</button><button class="secondary calcKey">×</button>
+<button class="secondary calcKey">1</button><button class="secondary calcKey">2</button><button class="secondary calcKey">3</button><button class="secondary calcKey">−</button>
+<button class="secondary calcKey">0</button><button class="secondary calcKey">.</button><button class="secondary calcKey">C</button><button class="secondary calcKey">+</button>
+<button class="primary" id="calcEquals" style="grid-column:1/-1;margin-top:0">Calcular resultado</button>
+</div></div>
+<div class="grid">
+<div><label>Fecha</label><input id="date" type="date"></div>
+<div><label>Conexión</label><input id="start" type="time"></div>
+<div><label>Desconexión</label><input id="end" type="time"></div>
+<div><label>Uber (₡)</label><input id="uber" type="number" min="0" placeholder="0"></div>
+<div><label>Didi (₡)</label><input id="didi" type="number" min="0" placeholder="0"></div>
+<div><label>InDriver (₡)</label><input id="indriver" type="number" min="0" placeholder="0"></div>
+<div><label>Otros ingresos (₡)</label><input id="other" type="number" min="0" placeholder="0"></div>
+<div><label>Gastos del día (₡)</label><input id="expenses" type="number" min="0" placeholder="0"></div>
+<div><label>Efectivo al cierre (₡)</label><input id="cash" type="number" min="0" placeholder="0"></div>
+<div><label>Banco al cierre (₡)</label><input id="bank" type="number" min="0" placeholder="0"></div>
+</div>
+<label>Notas (opcional)</label><textarea id="notes" placeholder="Algo importante de la jornada..."></textarea>
+<hr>
+<div class="grid">
+<div class="metric"><small>Ingresos totales</small><strong id="liveIncome">₡0</strong></div>
+<div class="metric"><small>Separación 10%</small><strong id="liveTen">₡0</strong></div>
+<div class="metric"><small>Gastos</small><strong id="liveExpense">₡0</strong></div>
+<div class="metric"><small>Disponible después de gastos y 10%</small><strong id="liveNet">₡0</strong></div>
+</div>
+<button class="primary" id="saveDay">Guardar jornada</button>
+<p class="muted">Los cálculos se actualizan mientras escribes. Al guardar, el registro queda asociado a la fecha y puedes editarlo desde el historial.</p>
+</div>
+</section>
+
+<section id="historial">
+<div class="card"><h2>Historial de jornadas</h2><div id="historyList"></div></div>
+</section>
+
+<section id="obligaciones">
+<div class="card">
+<h2>Obligaciones y recibos</h2>
+<div class="grid">
+<div><label>Concepto</label><input id="obName" placeholder="Ej. Alquiler"></div>
+<div><label>Monto (₡)</label><input id="obAmount" type="number" min="0" placeholder="0"></div>
+<div><label>Frecuencia</label><select id="obFreq"><option>Mensual</option><option>Semanal</option><option>Quincenal</option><option>Única</option></select></div>
+<div><label>Vence el día</label><input id="obDue" type="number" min="1" max="31" placeholder="Ej. 5"></div>
+</div>
+<button class="primary" id="addOb">Agregar obligación</button><div id="obList"></div>
+</div>
+</section>
+
+<section id="deudas">
+<div class="card">
+<h2>Control de deudas</h2>
+<div class="grid">
+<div><label>A quién / concepto</label><input id="debtName" placeholder="Ej. Préstamo del carro"></div>
+<div><label>Saldo pendiente (₡)</label><input id="debtBalance" type="number" min="0" placeholder="0"></div>
+</div>
+<button class="primary" id="addDebt">Agregar deuda</button><div id="debtList"></div>
+</div>
+</section>
+
+<section id="ahorro">
+<div class="card">
+<h2>Objetivos de ahorro</h2>
+<div class="grid">
+<div><label>Nombre de la meta</label><input id="goalName" placeholder="Ej. Fondo de emergencia"></div>
+<div><label>Meta (₡)</label><input id="goalTarget" type="number" min="1" placeholder="0"></div>
+<div><label>Ya ahorrado (₡)</label><input id="goalSaved" type="number" min="0" placeholder="0"></div>
+</div>
+<button class="primary" id="addGoal">Crear objetivo</button><div id="goalList"></div>
+</div>
+</section>
+
+<section id="resumen">
+<div class="card"><h2>Resumen financiero</h2>
+<div class="grid">
+<div class="metric"><small>Ingresos este mes</small><strong id="monthIncome">₡0</strong></div>
+<div class="metric"><small>Gastos registrados</small><strong id="monthExpense">₡0</strong></div>
+<div class="metric"><small>10% separado</small><strong id="monthTen">₡0</strong></div>
+<div class="metric"><small>Balance operativo</small><strong id="monthNet">₡0</strong></div>
+</div>
+<hr><div class="row"><span>Total de obligaciones registradas</span><strong id="obTotal">₡0</strong></div>
+<div class="row"><span>Total de deudas pendientes</span><strong id="debtTotal">₡0</strong></div>
+<div class="row"><span>Progreso de objetivos</span><strong id="goalProgress">₡0</strong></div>
+<h3 style="margin-top:18px">Respaldo de información</h3>
+<p class="muted">Descarga una copia de tus registros para conservarla o trasladarla a otro teléfono.</p>
+<div class="actions"><button class="secondary" id="export">Exportar respaldo</button><button class="secondary" id="importBtn">Importar respaldo</button><input id="importFile" type="file" accept="application/json" hidden></div>
+</div>
+</section>
+</main>
+<div id="pinGate" style="position:fixed;inset:0;background:#10243d;z-index:99;display:flex;align-items:center;justify-content:center;padding:22px">
+<div style="background:white;border-radius:20px;padding:24px;width:min(100%,360px);text-align:center">
+<div style="font-size:34px">🔐</div><h2>MI CONTROL</h2><p id="pinPrompt" class="muted">Crea un PIN de 6 dígitos para este dispositivo.</p>
+<input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN de 6 dígitos" style="text-align:center;letter-spacing:8px;font-size:22px">
+<button id="pinEnter" class="primary">Continuar</button><p id="pinError" class="muted"></p>
+</div></div>
+<script>
+const KEY='mi_control_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"days":[],"obligations":[],"debts":[],"goals":[]}');
+const $=id=>document.getElementById(id);
+const money=n=>'₡'+Math.round(Number(n)||0).toLocaleString('es-CR');
+const num=id=>Number($(id).value)||0;
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function todayISO(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+// PIN local: bloquea la interfaz, pero no cifra los datos del navegador.
+const PINKEY='mi_control_pin_v1';
+const gate=$('pinGate'), pinInput=$('pinInput'), pinPrompt=$('pinPrompt');
+if(localStorage.getItem(PINKEY)){pinPrompt.textContent='Introduce tu PIN para entrar.';}
+$('pinEnter').onclick=()=>{let v=pinInput.value;if(!/^\\d{6}$/.test(v)){$('pinError').textContent='El PIN debe tener 6 dígitos.';return}
+let saved=localStorage.getItem(PINKEY);if(!saved){localStorage.setItem(PINKEY,v);gate.style.display='none';}
+else if(saved===v){gate.style.display='none';$('pinError').textContent='';}
+else{$('pinError').textContent='PIN incorrecto.';pinInput.value='';}};
+pinInput.addEventListener('keydown',e=>{if(e.key==='Enter')$('pinEnter').click();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){gate.style.display='flex';pinInput.value='';pinPrompt.textContent='Introduce tu PIN para volver a entrar.';}});
+function saveOpening(which){let id=which==='cash'?'openCash':'openBank';let d=db.days.find(x=>x.date===$('date').value)||{date:$('date').value,uber:0,didi:0,indriver:0,other:0,expenses:0,cash:0,bank:0,notes:''};d[id]=num(id);let i=db.days.findIndex(x=>x.date===d.date);if(i>=0)db.days[i]=d;else db.days.push(d);persist();$(which==='cash'?'openCashView':'openBankView').textContent=money(d[id]);alert('Apertura registrada.');}
+$('saveOpenCash').onclick=()=>saveOpening('cash');$('saveOpenBank').onclick=()=>saveOpening('bank');
+['openCash','openBank'].forEach(id=>$(id).addEventListener('input',()=>{$(id==='openCash'?'openCashView':'openBankView').textContent=money(num(id))}));
+let calcExpr='';
+document.querySelectorAll('.calcKey').forEach(b=>b.onclick=()=>{let k=b.textContent;if(k==='C')calcExpr='';else calcExpr+=({'÷':'/','×':'*','−':'-'}[k]||k);$('calcDisplay').value=calcExpr;});
+$('calcEquals').onclick=()=>{try{if(!/^[0-9+*/.() -]+$/.test(calcExpr))throw 0;let result=Function('"use strict";return ('+calcExpr+')')();if(!Number.isFinite(result))throw 0;$('calcDisplay').value=String(result);calcExpr=String(result);}catch(e){$('calcDisplay').value='Error';calcExpr='';}};
+\nfunction setToday(){$('date').value=todayISO()}
+setToday();
+// Keep the date current if the app remains open overnight; never overwrite prior days.
+let activeDate=todayISO();
+function refreshDay(){let now=todayISO();if(now!==activeDate){activeDate=now;setToday();['openCash','openBank','start','end','uber','didi','indriver','other','expenses','cash','bank','notes'].forEach(k=>$(k).value='');calc();}}
+setInterval(refreshDay,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()});
+window.addEventListener('focus',refreshDay);
+$('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));renderAll()});
+function calc(){let total=['uber','didi','indriver','other'].reduce((s,id)=>s+num(id),0),ten=Math.round(total*.1),exp=num('expenses');$('liveIncome').textContent=money(total);$('liveTen').textContent=money(ten);$('liveExpense').textContent=money(exp);$('liveNet').textContent=money(total-ten-exp)}
+['uber','didi','indriver','other','expenses'].forEach(id=>$(id).addEventListener('input',calc));
+$('saveDay').onclick=()=>{let date=$('date').value;if(!date){alert('Selecciona una fecha.');return}
+let d={date,openCash:num('openCash'),openBank:num('openBank'),start:$('start').value,end:$('end').value,uber:num('uber'),didi:num('didi'),indriver:num('indriver'),other:num('other'),expenses:num('expenses'),cash:num('cash'),bank:num('bank'),notes:$('notes').value};
+let i=db.days.findIndex(x=>x.date===date);if(i>=0)db.days[i]=d;else db.days.push(d);db.days.sort((a,b)=>b.date.localeCompare(a.date));persist();alert('Jornada guardada.');};
+function renderHistory(){let el=$('historyList');if(!db.days.length){el.innerHTML='<div class="empty">Todavía no hay jornadas guardadas.</div>';return}
+el.innerHTML=db.days.map(d=>{let inc=d.uber+d.didi+d.indriver+d.other;return `<div class="row"><div><div class="item-title">${d.date}</div><div class="muted">Ingresos ${money(inc)} · Gastos ${money(d.expenses)} · 10% ${money(inc*.1)}</div></div><button class="small" data-edit="${d.date}">Editar</button></div>`}).join('');
+el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let d=db.days.find(x=>x.date===b.dataset.edit);$('date').value=d.date;['openCash','openBank','start','end','uber','didi','indriver','other','expenses','cash','bank','notes'].forEach(k=>$(k).value=d[k]??'');calc();document.querySelector('[data-tab="diario"]').click();});}
+$('addOb').onclick=()=>{let name=$('obName').value.trim(),amount=num('obAmount');if(!name||!amount){alert('Indica concepto y monto.');return}db.obligations.push({id:Date.now(),name,amount,freq:$('obFreq').value,due:$('obDue').value,paid:false});$('obName').value='';$('obAmount').value='';$('obDue').value='';persist()};
+function renderOb(){let el=$('obList');if(!db.obligations.length){el.innerHTML='<div class="empty">Agrega alquiler, cuota del carro, luz, agua y otros recibos.</div>';return}el.innerHTML=db.obligations.map(o=>`<div class="row"><div><div class="item-title">${esc(o.name)} <span class="pill">${o.freq}</span></div><div class="muted">${money(o.amount)} · Vence: ${o.due||'Sin definir'}</div></div><div class="actions"><button class="small" data-paid="${o.id}">${o.paid?'Pagado':'Marcar pago'}</button><button class="small" data-delob="${o.id}">×</button></div></div>`).join('');el.querySelectorAll('[data-paid]').forEach(b=>b.onclick=()=>{let o=db.obligations.find(x=>x.id==b.dataset.paid);o.paid=!o.paid;persist()});el.querySelectorAll('[data-delob]').forEach(b=>b.onclick=()=>{db.obligations=db.obligations.filter(x=>x.id!=b.dataset.delob);persist()})}
+$('addDebt').onclick=()=>{let name=$('debtName').value.trim(),balance=num('debtBalance');if(!name||!balance){alert('Indica concepto y saldo.');return}db.debts.push({id:Date.now(),name,balance});$('debtName').value='';$('debtBalance').value='';persist()};
+function renderDebt(){let el=$('debtList');if(!db.debts.length){el.innerHTML='<div class="empty">Todavía no hay deudas registradas.</div>';return}el.innerHTML=db.debts.map(d=>`<div class="row"><div><div class="item-title">${esc(d.name)}</div><div class="muted">Saldo: ${money(d.balance)}</div></div><div class="actions"><button class="small" data-paydebt="${d.id}">Registrar abono</button><button class="small" data-deldebt="${d.id}">×</button></div></div>`).join('');el.querySelectorAll('[data-paydebt]').forEach(b=>b.onclick=()=>{let d=db.debts.find(x=>x.id==b.dataset.paydebt),v=Number(prompt('¿Cuánto abonaste (₡)?'));if(v>0){d.balance=Math.max(0,d.balance-v);persist()}});el.querySelectorAll('[data-deldebt]').forEach(b=>b.onclick=()=>{db.debts=db.debts.filter(x=>x.id!=b.dataset.deldebt);persist()})}
+$('addGoal').onclick=()=>{let name=$('goalName').value.trim(),target=num('goalTarget'),saved=num('goalSaved');if(!name||!target){alert('Indica nombre y monto de la meta.');return}db.goals.push({id:Date.now(),name,target,saved});$('goalName').value='';$('goalTarget').value='';$('goalSaved').value='';persist()};
+function renderGoals(){let el=$('goalList');if(!db.goals.length){el.innerHTML='<div class="empty">Crea una meta, por ejemplo fondo de emergencia o ahorro para el carro.</div>';return}el.innerHTML=db.goals.map(g=>{let p=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="row"><div style="flex:1"><div class="item-title">${esc(g.name)}</div><div class="muted">${money(g.saved)} de ${money(g.target)} · ${p}%</div><div style="height:7px;background:#E3E8D8;border-radius:9px;margin-top:7px"><div style="height:7px;width:${p}%;background:#687D3B;border-radius:9px"></div></div></div><div class="actions"><button class="small" data-addsave="${g.id}">+ Aportar</button><button class="small" data-delgoal="${g.id}">×</button></div></div>`}).join('');el.querySelectorAll('[data-addsave]').forEach(b=>b.onclick=()=>{let g=db.goals.find(x=>x.id==b.dataset.addsave),v=Number(prompt('¿Cuánto agregas a esta meta (₡)?'));if(v>0){g.saved+=v;persist()}});el.querySelectorAll('[data-delgoal]').forEach(b=>b.onclick=()=>{db.goals=db.goals.filter(x=>x.id!=b.dataset.delgoal);persist()})}
+function renderSummary(){let m=new Date().toISOString().slice(0,7),days=db.days.filter(d=>d.date.startsWith(m)),inc=days.reduce((s,d)=>s+d.uber+d.didi+d.indriver+d.other,0),exp=days.reduce((s,d)=>s+d.expenses,0);$('monthIncome').textContent=money(inc);$('monthExpense').textContent=money(exp);$('monthTen').textContent=money(inc*.1);$('monthNet').textContent=money(inc-inc*.1-exp);$('obTotal').textContent=money(db.obligations.filter(o=>!o.paid).reduce((s,o)=>s+o.amount,0));$('debtTotal').textContent=money(db.debts.reduce((s,d)=>s+d.balance,0));$('goalProgress').textContent=money(db.goals.reduce((s,g)=>s+g.saved,0))}
+function renderAll(){renderHistory();renderOb();renderDebt();renderGoals();renderSummary()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-control-respaldo.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.days||!x.obligations||!x.debts||!x.goals)throw Error();if(confirm('Esto reemplazará los datos actuales. ¿Continuar?')){db=x;persist();alert('Respaldo importado.')}}catch(err){alert('No se pudo leer el respaldo.')}e.target.value=''};
+renderAll();calc();$('openCashView').textContent=money(num('openCash'));$('openBankView').textContent=money(num('openBank'));
+</script>
+</body></html>
